@@ -1,0 +1,5 @@
+### test for markings detection
+
+TOP SECRET//SI//NOFORN
+SECRET//NOFORN
+CUI//SP-CTI
