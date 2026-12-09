@@ -302,7 +302,7 @@ jobs:
           api_token: ${{ secrets.ORCA_SECURITY_API_TOKEN }}
           project_key: ${{ env.PROJECT_KEY }}
           image: ${{ needs.build.outputs.image }}
-          display_name: pvn67
+          labels: pvn67
           ### if you want to upload findings to the GitHub Security tab, uncomment the next two lines                              
           #format: "sarif"
           #output: "results/"
