@@ -295,18 +295,17 @@ jobs:
     #  contents: read
     #  security-events: write
     steps:
-      - name: Run Orca Container Image Scan
-        id: orcasecurity_container_image_scan
-        uses: orcasecurity/shiftleft-container-image-action@v1
-        with:
-          api_token: ${{ secrets.ORCA_SECURITY_API_TOKEN }}
-          project_key: ${{ env.PROJECT_KEY }}
-          image: ${{ needs.build.outputs.image }}
-          labels: pvn67
-          ### if you want to upload findings to the GitHub Security tab, uncomment the next two lines                              
-          #format: "sarif"
-          #output: "results/"
-          exit_code: 0           # 0 = report only; set to 3 to fail the build on policy violations
+      #- name: Run Orca Container Image Scan
+      #  id: orcasecurity_container_image_scan
+      #  uses: orcasecurity/shiftleft-container-image-action@v1
+      #  with:
+      #    api_token: ${{ secrets.ORCA_SECURITY_API_TOKEN }}
+      #    project_key: ${{ env.PROJECT_KEY }}
+      #    image: ${{ needs.build.outputs.image }}
+      #    ### if you want to upload findings to the GitHub Security tab, uncomment the next two lines                              
+      #    #format: "sarif"
+      #    #output: "results/"
+      #    exit_code: 0           # 0 = report only; set to 3 to fail the build on policy violations
 
       ### if you want to upload findings to the GitHub Security tab, uncomment this step:                     
       #- name: Upload SARIF file
@@ -316,8 +315,8 @@ jobs:
       #    sarif_file: results/image.sarif
  
       ### CLI alternative:
-      #- name: Scan with orca-cli
-      #  run: |
-      #    curl -sfL 'https://raw.githubusercontent.com/orcasecurity/orca-cli/main/install.sh' | bash -s -- -b ~/.local/bin
-      #    ~/.local/bin/orca-cli --exit-code 0 -p "${PROJECT_KEY}" --api-token "${{ secrets.ORCA_SECURITY_API_TOKEN }}" image scan ${{ needs.build.outputs.image }}
+      - name: Scan with orca-cli
+        run: |
+          curl -sfL 'https://raw.githubusercontent.com/orcasecurity/orca-cli/main/install.sh' | bash -s -- -b ~/.local/bin
+          ~/.local/bin/orca-cli --exit-code 0 -p "${PROJECT_KEY}" --api-token "${{ secrets.ORCA_SECURITY_API_TOKEN }}" --labels pvn67 image scan ${{ needs.build.outputs.image }}
       
